@@ -253,7 +253,12 @@ function hAtC(x, z) {
   const i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, k = j * NX + i;
   return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + NX] * (1 - u) + H[k + NX + 1] * u) * v;
 }
-/* ---------- the fine ground: USGS 3DEP at about 5 m, the 4 m aerial, every mapped wetland, trees found in the aerial ---------- */
+/* the 2025 USDA aerial: full size (about 1.9 m and 1 m per pixel) on computers that can hold an 8192 px texture, half size on phones, the older aerial otherwise */
+const TEXMAX = (() => { try { const g = document.createElement('canvas').getContext('webgl2'); return g ? g.getParameter(g.MAX_TEXTURE_SIZE) : 0; } catch (e) { return 0; } })();
+const PHONE = (() => { try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900; } catch (e) { return false; } })();
+const BIGTEX = TEXMAX >= 8192 && !PHONE, MIDTEX = !BIGTEX && TEXMAX >= 4096;
+const AER = (n) => BIGTEX ? n + '_2025.jpg' : MIDTEX ? n + '_2025_m.jpg' : n + '.jpg';
+/* ---------- the fine ground: USGS 3DEP at about 5 m, the 2025 aerial, every mapped wetland, trees found in the aerial ---------- */
 let FINE = null;
 try {
   document.getElementById('load').textContent = 'Bringing in the fine ground...';
@@ -294,7 +299,7 @@ try {
   const fineHTex = new THREE.DataTexture(h10h, MX2, MZ2, THREE.RedFormat, THREE.HalfFloatType); fineHTex.magFilter = fineHTex.minFilter = THREE.LinearFilter; fineHTex.needsUpdate = true;
   FINE = { FX0, FX1, FZ0, FZ1, FNX, FNY, MX2, MZ2, H10, D2X: (FX1 - FX0) / MX2, D2Z: (FZ1 - FZ0) / MZ2, fineTex, fineHTex, WM, naipTex: new THREE.Texture(), trees: meta.trees, waters: meta.waters };
   FINE.naipTex.flipY = false; FINE.naipTex.anisotropy = 8;
-  fetch('naip5.jpg').then(r => r.ok ? r.blob() : null).then(b => { if (!b) return; const im = new Image(); im.onload = () => { FINE.naipTex.image = im; FINE.naipTex.needsUpdate = true; FINE.naipOn = true; if (window.__U) window.__U.uNaipFOn.value = 1; }; im.src = URL.createObjectURL(b); }).catch(() => {});
+  fetch(AER('naip5')).then(r => r.ok ? r.blob() : null).then(b => { if (!b) return; const im = new Image(); im.onload = () => { FINE.naipTex.image = im; FINE.naipTex.needsUpdate = true; FINE.naipOn = true; if (window.__U) window.__U.uNaipFOn.value = 1; }; im.src = URL.createObjectURL(b); }).catch(() => {});
 } catch (e) { console.warn('fine ground not loaded, using the 20 m ground', e); FINE = null; }
 /* ---------- lidar ground at about 2 m around the home place, Grant's Peak and the cemetery ---------- */
 let DET = null;
@@ -311,7 +316,7 @@ try { if (FINE) {
   const tex = new THREE.DataTexture(hh, NXd, NYd, THREE.RedFormat, THREE.HalfFloatType); tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
   DET = { X0: m.DX0, X1: m.DX1, Z0: m.DZ0, Z1: m.DZ1, NX: NXd, NY: NYd, H: Hd, DX: (m.DX1 - m.DX0) / NXd, DZ: (m.DZ1 - m.DZ0) / NYd, tex, naipTex: new THREE.Texture() };
   DET.naipTex.flipY = false; DET.naipTex.anisotropy = 8;
-  fetch('naip_det.jpg').then(r2 => r2.ok ? r2.blob() : null).then(b => { if (!b) return; const im = new Image(); im.onload = () => { DET.naipTex.image = im; DET.naipTex.needsUpdate = true; DET.naipOn = true; if (window.__U) window.__U.uNaipDOn.value = 1; }; im.src = URL.createObjectURL(b); }).catch(() => {});
+  fetch(AER('naip_det')).then(r2 => r2.ok ? r2.blob() : null).then(b => { if (!b) return; const im = new Image(); im.onload = () => { DET.naipTex.image = im; DET.naipTex.needsUpdate = true; DET.naipOn = true; if (window.__U) window.__U.uNaipDOn.value = 1; }; im.src = URL.createObjectURL(b); }).catch(() => {});
 } } catch (e) { console.warn('lidar detail not loaded', e); DET = null; }
 function detW(x, z) { if (!DET) return 0; const e = Math.min(x - DET.X0, DET.X1 - x, z - DET.Z0, DET.Z1 - z); if (e <= 0) return 0; const t = Math.min(1, e / 100); return t * t * (3 - 2 * t); }
 function hDet(x, z) { const D = DET, fx = Math.min(D.NX - 1.001, Math.max(0, (x - D.X0) / D.DX - .5)), fz = Math.min(D.NY - 1.001, Math.max(0, (z - D.Z0) / D.DZ - .5));
@@ -1369,7 +1374,7 @@ const TURKEYS = (() => {
 /* ---------- the layers the world is built from, draped on the ground for the overhead map ---------- */
 const LAYERS = [
   { k: 'relief', n: 'Lidar ground', src: 'USGS 3DEP lidar, 2023, 1 m', url: 'lidar_relief.jpg', b: [-3119.9, 2669.9, -5314.7, 2460.2] },
-  { k: 'aerial', n: 'Aerial photo', src: 'USDA NAIP, 2020s, about 1 m', url: 'naip_det.jpg', b: [-3119.9, 2669.9, -5314.7, 2460.2] },
+  { k: 'aerial', n: 'Aerial photo', src: BIGTEX ? 'USDA NAIP, August 2025, about 1 m' : MIDTEX ? 'USDA NAIP, August 2025, about 2 m' : 'USDA NAIP, 2020s, about 2 m', url: AER('naip_det'), b: [-3119.9, 2669.9, -5314.7, 2460.2] },
   { k: 'topo', n: 'Old topo maps', src: 'USGS quads: Stonehouse Ranch 1981, Taylor NE 1952', url: 'topo_hist.jpg', b: [-3533.4, 3083.5, -5870.0, 4126.3] },
   { k: 'wet', n: 'Wetlands', src: 'USFWS National Wetlands Inventory', url: 'wetlands.png', b: [-3119.9, 2669.9, -5314.7, 2460.2] },
   { k: 'trees', n: 'Trees measured', src: 'Tree tops and heights from the 2023 lidar points', url: 'lidar_trees.png', b: [-3119.9, 2669.9, -5314.7, 2460.2] },
@@ -2184,7 +2189,11 @@ function startOver() { VIN.tw = null; VIN.zimp = 0; if (tour.on) endTour(); leav
 /* ---------- click a spot on the map: what is there, zoom in, send or jump the rider ---------- */
 const SPOT = { on: false, x: 0, z: 0, timer: 0, ring: null, until: 0 };
 // places where the sources disagree with each other, checked by hand against lidar, aerial photo, wetlands inventory and the old map
-const NOTES = [{ x: 521, z: 1657, r: 200, n: 'Pond', t: 'This pond is not on the old USGS topo map. It was full of water when the 2023 lidar was flown, and mostly grass in the aerial photo. Land changes: what you find here may not be what you remember.' }];
+const NOTES = [{ x: 521, z: 1657, r: 200, n: 'Pond', t: 'This pond is not on the old USGS topo map. It was full of water when the 2023 lidar was flown, and mostly grass in the aerial photo. Land changes: what you find here may not be what you remember.' },
+  { x: 4685, z: -238, r: 320, n: 'Dry lake bed', t: 'The wetlands inventory maps a 6 acre lake here. The aerial photo and the 2023 lidar both show dry ground, so this map shows it dry.' },
+  { x: -2100, z: -4231, r: 260, n: 'Lake', t: 'The wetlands inventory calls this a wetland. The aerial photo and the 2023 lidar both show about 5 acres of open water, so this map shows a lake.' },
+  { x: -815, z: -4146, r: 260, n: 'Seasonal lake', t: 'Mapped as a wetland. It held about 5 acres of shallow water when the 2023 lidar was flown. Expect water in some years and grass in others.' },
+  { x: 5811, z: 2426, r: 700, n: 'Lake that comes and goes', t: 'About 180 acres when full. Satellite records since 1984 show it full in wet years (1984, 1996, 2010 to 2012, 2018 to 2020) and nearly empty in dry stretches like the early 1990s and 2002 to 2008. When the 2023 lidar was flown, in a drought, only about a seventh of it held water.' }];
 function pushView() { if (camMode !== 5) return; const h = VIN.hist || (VIN.hist = []), v = { x: ex.x, z: ex.z, yaw: ex.yaw, pitch: ex.pitch, dist: ex.dist }, l = h[h.length - 1]; if (l && Math.abs(l.x - v.x) < 5 && Math.abs(l.z - v.z) < 5 && Math.abs(l.dist - v.dist) < l.dist * .03) return; h.push(v); if (h.length > 30) h.shift(); }
 function backView() { const h = VIN.hist; if (camMode !== 5 || !h || !h.length) { showHint('Nothing to go back to yet.', 2500); return; } closeSpot(); tween(ex, h.pop(), { x: 1000, z: 1000, dist: 3000 }); }
 function zoomTo(x, z, f) { pushView(); const d = clampN(ex.dist * (f || .38), 90, 24000); tween(ex, { x: clampN(x, X0 + 200, X1 - 200), z: clampN(z, Z0 + 200, Z1 - 200), dist: d }, { x: 1000, z: 1000, dist: Math.max(300, d) }); SPOT.x = x; SPOT.z = z; SPOT.until = performance.now() + 7000; }

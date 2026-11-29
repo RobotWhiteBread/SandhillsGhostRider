@@ -4,7 +4,7 @@ A ghost horse and rider on the real ground of Gracie Creek Ranch, near Burwell i
 
 It is built from two things: my own photographs of the ranch, and public government data. The government data gives the true shape of the land, the wetlands, the water and the trees. My photographs give it its look: the grass and sky colors were measured month by month from about a thousand of my landscape photos taken there, and the scene is tuned to match them.
 
-**Ride it in your browser:** https://robotwhitebread.github.io/SandhillsGhostRider/ (a desktop or laptop works best)
+**Ride it in your browser:** https://robotwhitebread.github.io/SandhillsGhostRider/ (a desktop or laptop works best; phones get a lighter version of the aerial photo)
 
 ![Source view from Grant's Peak](docs/source_view_peak.jpg)
 
@@ -14,14 +14,17 @@ It is built from two things: my own photographs of the ranch, and public governm
 
 ## What I built, at a glance
 
-| | |
-|---|---|
-| ![The home place](docs/home_place.jpg) | ![Eastern redcedars](docs/redcedars.jpg) |
-| The home place: gravel yard, lawn by the houses, windbreaks | Eastern redcedars on a grass slope |
-| ![Source view at Nichol Lake](docs/source_view.jpg) | ![Source view from Grant's Peak](docs/source_view_peak.jpg) |
-| Source view at Nichol Lake | Source view from Grant's Peak |
-| ![Nichol Lake](docs/nichol_lake.jpg) | ![Clouds over the peak](docs/clouds_midday.jpg) |
-| Cattle along Nichol Lake | Cumulus with real volume |
+![The home place](docs/home_place.jpg)
+*The home place: gravel yard, lawn by the houses, windbreaks*
+
+![Eastern redcedars](docs/redcedars.jpg)
+*Eastern redcedars on a grass slope*
+
+![Source view at Nichol Lake](docs/source_view.jpg)
+*Source view at Nichol Lake*
+
+![Nichol Lake](docs/nichol_lake.jpg)
+*Nichol Lake and the wet meadows around it*
 
 - A real place at true scale: about 60 square miles of Sandhills from government elevation data, with the lakes, marshes, roads and trees where they really are.
 - A living prairie: grasses that change by season, wind, weather, cattle, horses, birds on the ponds, windmills and stock tanks, fences and cattle guards.
@@ -49,10 +52,10 @@ Many people lose a place that shaped them: a family farm that was sold, a childh
 ## What is in it
 
 - **Real ground.** USGS 3DEP lidar elevation at about 5 m over the core of the ranch and 20 m beyond, true scale with no vertical exaggeration.
-- **The aerial view.** USDA NAIP imagery at about 4 m draped over the ground.
+- **The aerial view.** USDA NAIP imagery from August 2025 draped over the ground: about 1 m per pixel around the home place and 2 m across the ranch on a computer, half that detail on a phone so it loads quickly.
 - **Wetlands and water.** All 14,636 mapped USFWS National Wetlands Inventory areas: wet meadows, marshes, ponds, lakes and river channels, each water body at a level taken from the elevation data.
 - **Soils.** The USDA NRCS soil survey of Loup County decides what grows where: thin, tawny cover and blowouts on the Choppy Sands, thick green grass and sedges on the Subirrigated meadows. Inside the fences the ground is about 51% Sands, 17% Choppy Sands and 32% meadow, lowland and wetland sites.
-- **Trees.** About 13,600 trees found in the aerial photo: eastern redcedar windbreaks, and cottonwoods on wet ground.
+- **Trees.** About 10,500 trees measured in the 2023 lidar points across the whole ranch, each at its real height: eastern redcedar windbreaks and plantings, and cottonwoods on wet ground.
 - **Grass.** Little bluestem, sand bluestem, prairie sandreed and the rest, changing with the seasons, plus sedges and cattails in the marshes.
 - **The rider.** A ghost horse that walks, trots and gallops (rigged horse model by Quaternius, CC0), and a rider who moves with it.
 - **Flight and tours.** The rider can fly, and there are guided tours on the ground or from the sky.
@@ -63,25 +66,47 @@ Many people lose a place that shaped them: a family farm that was sold, a childh
 - **Homesteaders.** The people who first patented this ground, from the BLM General Land Office records.
 - **More.** A red-tailed hawk, a drive up Gracie Creek Avenue from Highway 96, parcel boundaries from the county records, and an overhead map that clicks in and out.
 
-| | |
-|---|---|
-| ![Toward Grant's Peak](docs/toward_grants_peak.jpg) | ![A marsh](docs/marsh.jpg) |
-| ![Overhead map](docs/overhead_map.jpg) | ![Night on Grant's Peak](docs/night_on_grants_peak.jpg) |
+![Toward Grant's Peak](docs/toward_grants_peak.jpg)
+*Looking toward Grant's Peak across the wetlands*
+
+![A marsh](docs/marsh.jpg)
+*A seasonal marsh, mapped from the wetlands inventory and the 2023 lidar*
+
+![Overhead map](docs/overhead_map.jpg)
+*The overhead map, with the 2025 aerial photo and the layer sliders*
+
 
 ## Seeing the ghost
 
-| | |
-|---|---|
-| ![Rider's eye view over the horse](docs/ghost_riders_eye.jpg) | ![The ghost rider up close](docs/ghost_rider_closeup.jpg) |
-| Rider's eye view, looking over the horse's head | The ghost rider up close |
-| ![Spring gallop](docs/ghost_spring_gallop.jpg) | ![Winter](docs/ghost_winter.jpg) |
-| Spring gallop through the hills | Winter |
-| ![Grant's Peak at sunset](docs/grants_peak_sunset.jpg) | ![Grant's Peak at night](docs/grants_peak_night.jpg) |
-| Sunset on Grant's Peak | Stargazing on Grant's Peak, with the real sky for the date |
-| ![Late sun on Grant's Peak](docs/grants_peak_sun.jpg) | ![Pet Cemetery Hill](docs/pet_cemetery_greeting.jpg) |
-| Late sun on the peak | Pet Cemetery Hill: the labs come to meet the rider |
-| ![Bird's eye view of the home place](docs/birdseye_home.jpg) | ![The real night sky from the peak](docs/night_on_grants_peak.jpg) |
-| Bird's eye view over the home place | The real night sky from the peak, with the Moon and planets where they are tonight |
+![Rider's eye view over the horse](docs/ghost_riders_eye.jpg)
+*Rider's eye view, looking over the horse's head*
+
+![The ghost rider up close](docs/ghost_rider_closeup.jpg)
+*The ghost rider up close*
+
+![Spring gallop](docs/ghost_spring_gallop.jpg)
+*Spring gallop through the hills*
+
+![Winter](docs/ghost_winter.jpg)
+*Winter*
+
+![Grant's Peak at sunset](docs/grants_peak_sunset.jpg)
+*Sunset on Grant's Peak*
+
+![Grant's Peak at night](docs/grants_peak_night.jpg)
+*Stargazing on Grant's Peak, with the real sky for the date*
+
+![Late sun on Grant's Peak](docs/grants_peak_sun.jpg)
+*Late sun on the peak*
+
+![Pet Cemetery Hill](docs/pet_cemetery_greeting.jpg)
+*Pet Cemetery Hill: the labs come to meet the rider*
+
+![Bird's eye view of the home place](docs/birdseye_home.jpg)
+*Bird's eye view over the home place*
+
+![The real night sky from the peak](docs/night_on_grants_peak.jpg)
+*The real night sky from the peak, with the Moon and planets where they are tonight*
 
 ## Pet Cemetery Hill
 
@@ -93,12 +118,17 @@ Just southeast of the home place is the hill where the ranch dogs and cats were 
 
 The ground is not invented. These images come straight from the public data used to build it.
 
-| | |
-|---|---|
-| ![Elevation](docs/data_elevation.jpg) | ![Lidar](docs/data_lidar.jpg) |
-| USGS 3DEP elevation, shaded | 1 m lidar detail near the home place compared with the 5 m ground |
-| ![Wetlands and trees](docs/data_wetlands_trees.jpg) | ![Photo colors](docs/data_photo_colors.jpg) |
-| National Wetlands Inventory plus trees found in the NAIP aerial | The palette: colors measured from my photos by month, the field guide, the sky through the day, and the Source view |
+![Elevation](docs/data_elevation.jpg)
+*USGS 3DEP elevation, shaded*
+
+![Lidar](docs/data_lidar.jpg)
+*1 m lidar detail near the home place compared with the 5 m ground*
+
+![Wetlands and trees](docs/data_wetlands_trees.jpg)
+*National Wetlands Inventory plus trees from the aerial photo and lidar*
+
+![Photo colors](docs/data_photo_colors.jpg)
+*The palette: colors measured from my photos by month, the field guide, the sky through the day, and the Source view*
 
 ## Run it
 
@@ -118,26 +148,7 @@ A desktop graphics card is recommended. A phone version is planned.
 
 Everything works from the keyboard, a trackpad or the two button pads on screen. No mouse needed. Press **?** in the scene for this list.
 
-| | |
-|---|---|
-| A / D or arrow keys | Steer |
-| W / S, or 1 2 3 4 | Pace: stand, walk, trot, gallop |
-| Space | Stop or go |
-| F | Fly or land; Q climbs, Z drops |
-| M | Map. Arrow keys move it |
-| Click a spot on the map | A card with what is there, and Zoom in here, Send rider, Jump rider |
-| Double-click the map | Zoom in on that spot. With Shift, zoom out |
-| B | Back to the view before |
-| G | Find the rider on the map |
-| Shift + arrow keys | Turn and tilt the view |
-| [ and ] , Page Up and Page Down | Turn and tilt the view |
-| + and - , scroll or pinch | Zoom. On the map it zooms toward the pointer |
-| Drag | Look around, orbit the camera, or move the map |
-| C | Next camera |
-| R | Reset the view |
-| H | Start over at the home place |
-| Esc | Close a panel or the map |
-| Buttons | Camera views, tours, stars on Grant's Peak, time of day, season, sound, photos |
+
 
 ## Data sources
 
